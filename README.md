@@ -169,13 +169,16 @@ do is scriptable:
 | `GET` | `/agnes-image/console` | The console page itself |
 | `GET` | `/agnes-image/console.css`, `/agnes-image/console.js` | Its assets |
 
-These routes do **not** inherit dsh's own origin fence — exact matches beat its
-prefix — so the plugin implements the check itself: the `Host` header must be
-loopback, `sec-fetch-site: cross-site` is refused, and a present `Origin` must
-match `Host` exactly. A missing `Origin` is allowed so `curl` and scripts keep
-working. `GET /agnes-image/image` additionally refuses any path that is neither
-inside the configured output directory nor present in the history, so the route
-cannot be turned into an arbitrary file read.
+Every route is registered with `auth: 'required'` — the admission rule dsh has
+applied by default since 0.2.3 — and the plugin declares it explicitly instead of
+leaning on that default. On top of it, each handler runs its own check: the `Host`
+header must be loopback, `sec-fetch-site: cross-site` is refused, and a present
+`Origin` must match `Host` exactly. A missing `Origin` is allowed so `curl` and
+scripts keep working. Measured on dsh 0.2.3-alpha.3: `GET /agnes-image/state`
+answers `401` without host credentials and `403` to a cross-site `Origin`.
+`GET /agnes-image/image` additionally refuses any path that is neither inside the
+configured output directory nor present in the history, so the route cannot be
+turned into an arbitrary file read.
 
 ```bash
 curl -s http://127.0.0.1:19387/agnes-image/state
