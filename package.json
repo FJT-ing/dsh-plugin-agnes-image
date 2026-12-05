@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-agnes-image",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "private": false,
   "description": "Agnes image generation for DeepSeek Harness (dsh): an agnes_image tool plus a settings-page console",
   "type": "module",
